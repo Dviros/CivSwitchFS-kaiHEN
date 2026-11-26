@@ -14,3 +14,7 @@ test-payloads/
 
 # Launcher-generated kaiHEN payload (part 2 of the split chain)
 .build/
+
+# What tools/fsdump.mjs read off the console (fsdumps/<date-time>/): the FS
+# sysmodule's memory, Nintendo's code. Kept on disk, never in the repository.
+fsdumps/

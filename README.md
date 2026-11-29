@@ -26,7 +26,7 @@ Beware that fs vuln can be risky to utilize and may corrupt things like your sav
 - Nintendo Switch 2, firmware **23.0.1** (only exFAT fw tested, FAT32 should work too). Do not use on lower firmware!
 - **Civilization VII 1.0.0**, physical cartridge
 - CivSwitch Remote JS Loader already running (follow [CivSwitch instructions](https://github.com/Gezine/CivSwitch))
-- kaiHEN 20261117.1 (later versions may not work)
+- kaiHEN 20261128.1 (later versions may not work)
 
 ### Requirements
 
@@ -49,8 +49,13 @@ npm install
    to delete your save file and reinstall it occasionally. [This esp32 LDN
    approach](https://github.com/SeanHeuc/CivSwitch/tree/main/esp32-ldn-civ7)
    is highly recommended.
-1. Download a version of kaiHEN for SD card use (e.g. from [here](https://github.com/s8n/CivSwitchFS-kaiHEN/releases/)),
-   extract it on your SD card, and then insert your microSD card **before** you start.
+1. Download our kaiHEN 20261128.1 release for SD card use
+   (`kaiHEN-20261128.1-civswitchfs.zip`, e.g. from
+   [here](https://github.com/s8n/CivSwitchFS-kaiHEN/releases/)), copy the
+   contents of its `sdcard/` folder to the root of your microSD card, also
+   copy `bootstrap.bin` to `/kaihen/bin/bootstrap.bin` (our chain reads it
+   from the card, unlike upstream's own acquisition tool), and then insert
+   the card **before** you start.
 2. Set up a network connection that won't get you Nintendo server access.
    Be very careful with this. If you don't know how to do this right,
    DO NOT USE THIS YET. It's not worth the risk of getting the blacklist
@@ -75,29 +80,9 @@ npm install
 
 **Tip:** You can go to Civ 7 settings -> Console to disable opening movies.
 
-#### For advanced users: Manually structuring SD card files
-
-Currently the official kaiHEN distribution has a different file layout than it expects on zip.
-
-The copy in this repo's releases is going to match the SD format, but if you want to make your own, e.g. to run a later version, structure it like so:
-
-| kaiHEN release file | SD card path |
-|---|---|
-| `bootstrap.bin` | `/kaihen/bin/bootstrap.bin` |
-| `ro/main` | `/kaihen/bin/ro/main` |
-| `hen/main` | `/kaihen/bin/hen/main` |
-| `game/main` | `/kaihen/bin/game/main` |
-| `hbmenu.nro` | `/hbmenu.nro` |
-| `programs/ounceshell.nro` | `/switch/ounceshell/ounceshell.nro` |
-
-If a file is missing, the chain refuses right after the promotion with
-`SD files missing: …` instead of wasting the boot.
-
-Extracting the official kaiHEN zip straight onto the card root may also work, there's code to catch that case.
-
-To run a different kaiHEN build than the pinned one, create an empty
-file `/kaihen/civswitchfs-skipcheck` on the card: the chain then skips
-the file-identity (size) checks and only requires the files to exist.
+Note: To run a different kaiHEN build than the one marked as supported by
+the version of CivSwitchFS-kaiHEN you're running, create an empty
+file `/kaihen/civswitchfs-skipcheck` on the card. You'll need to copy over the new sdcard/ folder contents over, alongside putting `bootstrap.bin` to `/kaihen/bin/bootstrap.bin`. No support will be provided for users running unsupported versions.
 
 ### Launch CivSwitchFS by itself (not for end users)
 
@@ -133,21 +118,21 @@ The payload reads these values from [`src/core/config.mjs`](src/core/config.mjs)
 boot. Once kaiHEN runs, holding R while opening a game starts hbmenu
 instead of the game. kaiHEN normally starts from SmileBASIC (a Switch
 game with a built-in BASIC interpreter); this chain starts it from
-Civilization VII. Targets the **20261117.1** release on firmware 23.0.1;
-the previous **20261116** chain was verified both docked (Ethernet) and
-undocked (WiFi).
+Civilization VII. Targets the **20261128.1** release on firmware 23.0.1.
 
 On top of the usual setup you need:
 
-- the kaiHEN release unpacked on your computer
-- an SD card in the console: the first run copies hbmenu, the game loader
-  and the HEN programs to it, later runs can pass `--no-stage`
+- the kaiHEN release unpacked on your computer (the 20261128.1 zip as
+  extracted, `sdcard/` and `bootstrap.bin` included)
+- an SD card in the console: the first run copies hbmenu, the game loader,
+  the HEN programs and the shared libraries to it, later runs can pass
+  `--no-stage`
 
 Run the exploit first, wait for the success line, then the launcher:
 
 ```sh
 npm run send -- <console-ip>      # wait for "You just Civ Sevened"
-node tools/kaihen.mjs <console-ip> --dir /path/to/kaiHEN-20261117.1
+node tools/kaihen.mjs <console-ip> --dir /path/to/kaiHEN-20261128.1
 ```
 
 A successful run ends with:
@@ -172,7 +157,7 @@ want to keep it.
 
 | Option | Effect |
 |---|---|
-| `--dir DIR` | kaiHEN release folder, in our SD-shaped layout (default `../kaiHEN-20261117.1` from the repo root) |
+| `--dir DIR` | kaiHEN release folder (default `../kaiHEN-20261128.1` from the repo root). The 20261128.1 layout (`sdcard/`), the older flat layout and our SD-shaped layout are auto-detected |
 | `--status-only` | report SD state and exit |
 | `--force` | restage files even when their size already matches |
 | `--no-hbmenu`, `--no-programs` | skip staging those files |

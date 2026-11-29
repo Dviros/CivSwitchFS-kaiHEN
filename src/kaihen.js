@@ -37,7 +37,7 @@ import {connectRoFrontend} from "./kaihen/ro.mjs";
 import {runBootstrap} from "./kaihen/bootstrap.mjs";
 import {openSdCard, sdGetEntryType, sdReadFile, sdWriteFile, sdOpenFile,
     sdFileSize, ensureSdDirectories, removeSdFile, createSdFile,
-    sdWriteFileChunk, sdCommit, relocateSdRelease, sdSkipCheckPresent}
+    sdWriteFileChunk, sdCommit, sdSkipCheckPresent}
     from "./kaihen/sdcard.mjs";
 import {RO_TITLE, readU64LE, arenaAlloc, track, u64Bytes, bytesToHex}
     from "./kaihen/state.mjs";
@@ -131,8 +131,8 @@ async function sdFileStatus(context) {
 // /kaihen/kaihen-civswitch.json, shipped BY the kaiHEN release, declares
 // which CivSwitchFS-kaihen payload versions it supports:
 //
-//   {"latest_version": "v3",
-//    "support": {"v3": {"/kaihen/bin/hen/main": 78765, ...}},
+//   {"latest_version": "v5",
+//    "support": {"v5": {"/kaihen/bin/hen/main": 213395, ...}},
 //    "skip_version_check": false}
 //
 // The per-version object is the SD file list for that payload: filename
@@ -354,13 +354,7 @@ export async function run() {
         if (context.sdSkipCheck)
             await khLog("SD: /kaihen/civswitchfs-skipcheck present — " +
                 "file identity checks skipped (presence only)");
-        let missing = await verifySdFiles(context);
-        if (missing.length) {
-            // Self-heal: if the kaiHEN release was extracted straight onto
-            // the card, move the files into place before failing.
-            const moved = await relocateSdRelease(context, missing);
-            if (moved.length) missing = await verifySdFiles(context);
-        }
+        const missing = await verifySdFiles(context);
         const requiredMissing = missing.filter(name => !optional(name));
         if (requiredMissing.length) {
             await khLog("required SD files missing: " +
@@ -373,7 +367,8 @@ export async function run() {
         const optionalMissing = missing.filter(optional);
         if (optionalMissing.length)
             await khLog("WARNING: optional SD files missing (the HEN" +
-                " runs without them; holding R needs hbmenu): " +
+                " runs without them; holding R needs hbmenu, and hbmenu" +
+                " needs the kaihen/lib libraries): " +
                 optionalMissing.join(", "));
         await khLog("SD manifest present: " +
             Object.keys(globalThis.__KH_MANIFEST).join(", "));

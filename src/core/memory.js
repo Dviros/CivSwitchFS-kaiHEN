@@ -58,11 +58,23 @@ function writeStr(buf, str) {
 // from the core API; SD staging reads sink chunks through it). Upstream
 // removed it as dead code because nothing in their tree references it —
 // keep it for the chain build.
+//
+// One read64 per 8 bytes, decomposed with shifts, instead of one read8 per
+// byte: the loader's read8 is a per-call hop, and the chain's large reads
+// are multi-megabyte (5M calls -> ~600k; the old 0x4D8000 loader-root
+// window scan alone cost 26 s). The tail uses read8 so any length is exact.
 function read_bytes(addr, len) {
-    const out = [];
-    for (let i = 0; i < len; i++) {
-        out.push(Number(read8(addr + BigInt(i))));
+    const out = new Array(len);
+    let i = 0;
+    for (; i + 8 <= len; i += 8) {
+        let word = read64(addr + BigInt(i));
+        for (let j = 0; j < 8; j++) {
+            out[i + j] = Number(word & 0xFFn);
+            word >>= 8n;
+        }
     }
+    for (; i < len; i++)
+        out[i] = Number(read8(addr + BigInt(i)));
     return out;
 }
 

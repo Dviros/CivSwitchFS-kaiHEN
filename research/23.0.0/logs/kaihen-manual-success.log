@@ -1,0 +1,167 @@
+-- kaiHEN launcher: <console-ip>:9026 --
+-- ship: <home>/Documents/Codex/2026-08-09/.workflow/civ7-kaihen-20261201/release (18 files, 59.0 MiB) --
+-- kaihen payload: 157817 bytes --
+Executing payload...
+Executed successfully
+-- staging skipped (--no-stage) --
+Executing payload...
+Executed successfully
+Executing payload...
+Executed successfully
+-- skipping stages: dx, probes --
+Executing payload...
+KH: === kaiHEN start for CivSwitchFS (ported by ave) ===
+KH: kaiHEN support descriptor: v6 -> 16 files (/kaihen/bin/bootstrap.bin, /kaihen/bin/ro/main, /kaihen/bin/hen/main, /kaihen/bin/game/main, /kaihen/bin/attach/subsdk, /kaihen/system.json, /kaihen/lib/libounce.so.1, /kaihen/lib/libstdc++.so.6, /kaihen/lib/libouncevk.so.1, /kaihen/lib/libouncevk-gl.so.1, /kaihen/lib/libvulkan.so.1, /kaihen/lib/libEGL.so.1, /kaihen/lib/libGLESv2.so.2, /kaihen/lib/libGL.so.1, /hbmenu.nro, /switch/ounceshell/ounceshell.nro)
+KH: SD manifest present: bootstrap, ro, hen, game, attach, system, lib-ounce, lib-stdcpp, lib-ouncevk, lib-ouncevk-gl, lib-vulkan, lib-egl, lib-glesv2, lib-gl, hbmenu, programs
+KH: reclaimed 1/1 leaked handles from a failed run
+KH: --- stage: endpoint
+KH: AM1 owner retarget
+KH: AM2 canonical retarget
+KH: endpoint re-armed array=0x3547B52000 owner=0x3547B56130
+KH: --- stage: layout
+KH: DL1 manager read
+KH: DL2 entry read
+KH: DL3 domain read
+KH: DL4 sdk ring header read
+KH: DL5 layout verified
+KH: layout sdk=0x3547FEE000 table=0x3547F0FBA8 holderVptr=0x35470A96A8 slots=0x3547ED9E30
+KH: FR0 table page read
+KH: FR1 table scan, 1 pre-candidates
+KH: FR1 candidate #9 entry=0x3547F0FD28 owner=0x3547F0EFF8 object=0x35478F64C0
+KH: FR1 live-owner checks, 1 accepted
+KH: FR2 loader root entry=0x3547F0FD28 object=0x35478F64C0 domain=0x3547F0EFF8
+KH: TR1 ring walk start
+KH: thread ring: 25 nodes
+KH: --- stage: sdk-stubs
+KH: --- stage: notifier
+KH: notifier object=0x3547B14740 B=0x3547B13E60 event=0x1230086
+KH: dedicated fsp-srv initialized handle=0x10C81A6
+KH: --- stage: pm
+KH: exported FS sm session as 0x10D01A8
+KH: pm ready shell=0x10D819A dmnt=0x10E019B original RO pid=168
+KH: --- stage: loader-copy
+KH: inspection domain handle=0x10E819C root=0x8C
+KH: loader root copied as handle 0x10F819D
+KH: IS1 domain code-open(t6) rc=0x0 reply=[0x0 0xD 0x0 0x0 0x1 0x0 0x0 0x0 0x4F434653 0x0 0x0 0xDC92EE15 0xC7 0x0 0x0 0x0]
+KH: IS2 result=0x0 handle=0xDC92EE15 added-object=0xC7
+KH: IS3 ***CODE FS OPEN*** handle=0xDC92EE15
+KH: SD1 layout sdk=0x3547FEE000 rootVptr=0x35470B1420 manager=0x3547ED90E8 table=0x3547F0FBA8 holderVptr=0x35470A96A8 slots=0x3547ED9E30
+KH: SD1 capture 0x3547AEE000..0x3547FC6000 size=0x4D8000 sdkFromCapture=0x500000
+KH: SD1 sdkPage first=0x35478D3000 count=25
+KH: SD2 target id=9 entry=0x3547F0FD28 object=0x35478F64C0 domain=0x3547F0EFF8 metadata=0x35470B6CA0
+KH: SD2 target entry 18f0f0473500000018f0f0473500000098fcf04735000000f8eff04735000000c0648f4735000000a06c0b4735000000
+KH: SD2 target object c0320b4735000000f811fe4735000000989e8f4735000000809e8f4735000000187f8f4735000000007f8f473500000001000000000000000200000000000000
+KH: SD2 target vptrDelta=0x1EA0 pid=1 ref=2
+KH: SD3 own id=140 entry=0x3547F115B8 object=0x3547B4E480 domain=0x3547F0F688 copyHandle=0x10F819D
+KH: SD3 own entry a8f6f04735000000c820f14735000000c820f1473500000088f6f0473500000080e4b44735000000d06b0b4735000000
+KH: SD3 own object 20140b4735000000f811fe473500000058cbb0473500000040cbb0473500000018ccb0473500000000ccb04735000000cf0000000000000001000000ffffffff
+KH: SD3 own vptrDelta=0x0 pid=207 ref=1
+KH: SD4 table live=141 rootFamily=1 ids=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24
+KH: SD5 root object=0x3547B4EF00 pidOffset=0x30 original=207 live=1
+KH: SD5 nca object=0x3547B0C918 pidOffset=0x20 original=207 live=1
+KH: SD5 save object=0x3547B0C9D8 pidOffset=0x28 original=207 live=1
+KH: SD6 ring nodes=25 aliased=24 states=3:25
+KH: SD6 map[0] A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3A3-3
+KH: SD7 handles fs-root-plain:1,notifier:1,locator-clone:1,notifier-event:1,fsp-dedicated:1,export-FS sm session:1,pm:shell:1,pm:dmnt:1,inspection-domain:1,loader-root-copy:1,is-codefs:1
+KH: SD8 pmKeys=sm/shell/monitor/originalPid notifierObject=0x3547B14740 eventHandle=0x1230086
+KH: SD done
+KH: TS/SR/SB probes skipped (--skip probes)
+KH: DX experiments skipped (--skip dx)
+KH: --- stage: api-workers
+KH: exported FS API thread 79 as 0x110019E
+KH: exported FS API thread 78 as 0x110819F
+KH: exported FS API thread 77 as 0x11101A0
+KH: exported FS API thread 76 as 0x11181A1
+KH: exported FS API thread 75 as 0x11201A2
+KH: exported FS API thread 74 as 0x11281A3
+KH: exported FS API thread 73 as 0x11301A4
+KH: api workers bound: 0x4F 0x4E 0x4D 0x4C 0x4B 0x4A 0x49
+KH: --- stage: sd-materialize
+KH: no staged sink data; SD files must already be present
+KH: --- stage: sd-verify
+KH: SD check: all present
+KH: --- stage: donor
+KH: code fs adopted from IS (added=0xC7)
+KH: code fs opened (signed=1)
+KH: CC open /main.npdm t=0x0 result=0x0 added=0x8B [0x0 0xD 0x0 0x0 0x1 0x0 0x0 0x0 0x4F434653 0x0 0x0 0xD4EA59E7 0x8B 0x0]
+KH: captured main.npdm (1264 bytes)
+KH: donor ready root=0x8D files=/main.npdm:1264 /main:44005
+KH: --- stage: bind-sessions
+KH: bound sessions: 0x3547EDA050/dom=0x3547F0EFF8 0x3547EDBAE0/dom=0x3547F0F688
+KH: --- stage: gate-event
+KH: exported owned notifier writable event as 0x11E018A
+KH: gate event verified read=0x10C0199 write=0x11E018A
+KH: --- stage: gate-test
+KH: exported loader server readiness as 0x11E8189
+KH: PK1 inspected
+KH: PK1a read park word=0x2680D1
+KH: PK1b park word written
+KH: PK1c park readback ok
+KH: PK2 park word written
+KH: PK3 api workers cancelled
+KH: PK4 reinspected
+KH: PK5 stepping empty
+KH: PK6 empty step done
+KH: GTA parked the loader row alone
+KH: GTA restored
+KH: --- stage: launch
+KH: exported Loader server readiness as 0x11F0189
+KH: PK1 inspected
+KH: PK1a read park word=0x2680D1
+KH: PK1b park word written
+KH: PK1c park readback ok
+KH: PK2 park word written
+KH: PK3 api workers cancelled
+KH: PK4 reinspected
+KH: PK5 stepping empty
+KH: PK6 empty step done
+KH: gate step 0: request cmd=2 object=9 added=
+KH: gate step 1: request cmd=0 object=9 added=142
+KH: gate step 2: request cmd=8 object=142 added=143
+KH: gate step 3: request cmd=4 object=143 added=
+KH: gate step 4: request cmd=0 object=143 added=
+KH: gate step 5: close object=143 added=
+KH: gate step 6: close object=142 added=
+KH: gate step 7: request cmd=2 object=9 added=
+KH: gate step 8: request cmd=0 object=9 added=142
+KH: filesystem exchanged (mount 2)
+KH: launch drain 0: request cmd=8 object=142
+KH: launch drain 1: request cmd=8 object=142
+KH: launch drain 2: request cmd=0 object=143
+KH: launch drain 3: close object=143
+KH: launch drain 4: request cmd=8 object=142
+KH: launch drain 5: request cmd=8 object=142
+KH: launch drain 6: request cmd=8 object=142
+KH: launch drain 7: request cmd=0 object=143
+KH: launch drain quiet after 12
+KH: loader server readiness export closed 0x11F0189
+KH: launch complete pid=208 swapped=true
+KH: --- stage: activate
+KH: RO process 208 started; original 168 terminated
+KH: handoff verified: loader session idle
+KH: --- stage: donor-cleanup
+KH: donor files kept: /main.npdm /main
+KH: --- stage: ro-frontend
+KH: ldr:ro frontend connected
+KH: --- stage: fs-process
+KH: exported FS process as 0x1220193
+KH: --- stage: bootstrap
+KH: BS0 ep=true tracked=25
+KH: /kaihen/bin/hen/main staged
+KH: BS-cmd18 plain t=0x0 result=0x0
+KH: BS-cmd18 dedicated t=0x0 result=0x88320002
+KH: BS fs_root = plain
+KH: exported bootstrap gate readiness as 0x1238194
+KH: bootstrap gate readiness exported 0x1238194
+KH: PP-id tag=same ep0=true ep=true sd=cached keys=43
+KH: BS-health row state=1 donorRefs=2264164416 donorVptrOk=true original copy=0x10F819D
+KH: BS-disposable probe failed: KH: target differs from the native Loader-root layout — running the NRO on the untouched original regardless (its verdict is the truth)
+KH: bootstrap gate readiness closed 0x1238194
+KH: HEN startup record: operation=10 result=0x0 pid=209 returned=0 gateRestore=0x0 channelRestore=0x0
+KH: HEN startup record: operation=10 result=0 pid=209 gateRestore=0x0
+KH: === HEN IS RUNNING ===
+KH: Close Civilization VII normally; hold R while opening a Switch 1 or Switch 2 game twice.
+KH: RETIRE: cache invalidated + alias neutralised tx=0x0 rc=0x0
+Executed successfully
+
+-- kaiHEN is running. Close Civilization VII normally; hold R while opening a Switch 2 game twice. --

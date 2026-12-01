@@ -1,0 +1,6 @@
+-rw-rw-rw- 1 3DS 3DS 0 Dec  1 15:11 KH-ZER~1
+drwxrwxrwx 1 3DS 3DS 0 Jan  1 1970 .Spotlight-V100
+drwxrwxrwx 1 3DS 3DS 0 Jan  1 1970 kaihen
+drwxrwxrwx 1 3DS 3DS 0 Jan  1 1970 config
+drwxrwxrwx 1 3DS 3DS 0 Jan  1 1970 switch
+-rw-rw-rw- 1 3DS 3DS 11852414 Dec  1 15:07 hbmenu.nro

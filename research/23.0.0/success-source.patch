@@ -1,0 +1,133 @@
+diff --git a/src/core.js b/src/core.js
+index 6b147be..9a29da2 100644
+--- a/src/core.js
++++ b/src/core.js
+@@ -80,8 +80,9 @@ const {
+     writeXDesc
+ } = coreRuntime;
+ 
+-const BASE_ATTEMPTS = 10;
+-const MAX_TOTAL_ATTEMPTS = BASE_ATTEMPTS + 1; // Final allocation-order fallback.
++// Local evaluation candidate: at most one complete FS acquisition attempt.
++const BASE_ATTEMPTS = 1;
++const MAX_TOTAL_ATTEMPTS = 1;
+ const RETRY_PAUSE_MS = 100;
+ const SCRATCH_DIR = "/hole";
+ const NOT_FOUND = 0x202;
+@@ -139,7 +140,9 @@ export async function run() {
+         });
+ 
+         let attemptLimit = BASE_ATTEMPTS;
+-        let usePreReservation = false;
++        // Local 23.0.0 candidate: use the existing alternate allocation
++        // order on the first and only complete attempt.
++        let usePreReservation = true;
+         let preReservationFallbackUsed = false;
+ 
+         await log(
+@@ -163,6 +166,8 @@ export async function run() {
+             runControl.currentAttempt = attempt;
+             const result = await runTrackedAttempt(usePreReservation,
+                 runControl);
++            if (result.canaryDiagnostics)
++                await log(result.canaryDiagnostics);
+             positiveAttemptsTotal += result.positiveAttempts || 0;
+             positiveWindowsTotal += result.positiveWindows || 0;
+             qualifiedCanaryFlipsTotal += result.qualifiedCanaryFlips || 0;
+@@ -738,6 +743,21 @@ async function runPayload(attemptState, runControl = null) {
+     attemptState.positiveWindows = control?.positiveWindows || 0;
+     attemptState.qualifiedCanaryFlips =
+         control?.positiveQualifiedFlips || 0;
++    if (control) {
++        const gates = Object.entries(control.positiveGateFailures || {})
++            .sort((a, b) => b[1] - a[1]).slice(0, 5)
++            .map(([name, count]) => name + "=" + count).join(",");
++        attemptState.canaryDiagnostics =
++            "Canary detail: state=" + control.campaignState +
++            " controls=" + Boolean(control.controlsQualified) +
++            " positive=" + (control.positiveAttempts || 0) +
++            " windows=" + (control.positiveWindows || 0) +
++            " observed=" + (control.positiveObservedRedirects || 0) +
++            " windowFlips=" + (control.positiveWindowFlips || 0) +
++            " qualifiedFlips=" + (control.positiveQualifiedFlips || 0) +
++            " healthFailures=" + (control.positiveHealthFailures || 0) +
++            " gates=" + (gates || "none") + ".";
++    }
+     let canaryStageMessage;
+     if (control?.stoppedByUser) {
+         canaryStageMessage = "Stopped by user after the current wave; no further waves will launch.";
+@@ -899,6 +919,15 @@ async function runPayload(attemptState, runControl = null) {
+         : alias?.copyStepsCompleted
+             ? "Memory alias installation is incomplete."
+             : "Memory alias could not be installed.");
++    if (!alias?.aliasInstalled && alias?.copyStepFailures?.length) {
++        const failed = alias.copyStepFailures[0];
++        await log("Memory alias failure detail: step=" + failed.step +
++            " waves=" + failed.attempts + " reason=" + failed.reason +
++            " window=" + failed.windowRejects +
++            " cache=" + failed.preReleaseRejects +
++            " path=" + failed.pathMismatches +
++            String(failed.diagnostics || "").slice(0, 1000) + ".");
++    }
+     await verboseLog(formatAliasResult(alias) +
+         formatAliasTiming(alias, aliasElapsedMs));
+ 
+@@ -1110,7 +1139,9 @@ async function runPayload(attemptState, runControl = null) {
+                 " (changed links=" + release.totalChangedLinks +").");
+         } else {
+             await log("No memory candidates were found.");
+-            await verboseLog("Memory search details: rounds=" +
++            await log("Memory search details: storages=" +
++                releaseSetup.extraStorages.length + "/" +
++                releaseSetup.expectedStorages + "; rounds=" +
+                 release.releaseRounds +
+                 (release.monitoringRounds
+                     ? " + " + release.monitoringRounds + " monitor" : "") +
+diff --git a/src/core/steps/alias.mjs b/src/core/steps/alias.mjs
+index c60952d..e611514 100644
+--- a/src/core/steps/alias.mjs
++++ b/src/core/steps/alias.mjs
+@@ -564,7 +564,11 @@ export async function installCacheAlias({
+                     copyStepFailures.push({step: stepIdx + 1,
+                         attempts: stepAttempts, windowRejects: stepWindowFail,
+                         preReleaseRejects: stepPreLow, pathMismatches: stepPathMiss,
+-                        reason: stepFailureReason});
++                        reason: stepFailureReason,
++                        diagnostics: formatCopyWaveDiagnostics(stepGateFailures,
++                            stepShapeMissing, stepMinMarginUs, stepMaxMarginUs,
++                            stepMinLowCacheUsed, stepMaxLowCacheUsed,
++                            stepPathReplyFailures)});
+                     await verboseLog("Memory alias step " +
+                         (stepIdx + 1) + "/" + steps.length +
+                         " rejected after " + stepAttempts + " waves: window=" +
+diff --git a/src/core/visuals.mjs b/src/core/visuals.mjs
+index 3cfe85a..6f6d441 100644
+--- a/src/core/visuals.mjs
++++ b/src/core/visuals.mjs
+@@ -17,6 +17,7 @@ export function clearVisualLog() {
+ export function installLoaderLogPatch() {
+     const hostWindow = globalThis.window || globalThis;
+     if (typeof hostWindow.log?.clear === "function") return;
++    const loaderLog = hostWindow.log;
+ 
+     const document = globalThis.document;
+     let output = null;
+@@ -66,7 +67,17 @@ export function installLoaderLogPatch() {
+             logOutput.scrollTop = logOutput.scrollHeight;
+         }
+ 
+-        forwardPersistedLog(message);
++        // A direct TCP loader run forwards logs through its original log()
++        // function. Keep that transport when replacing the screen renderer.
++        if (typeof globalThis.__CIVSWITCHFS_PERSIST_LOG_FORWARDER__ ===
++                "function") {
++            forwardPersistedLog(message);
++        } else if (typeof loaderLog === "function") {
++            try {
++                const forwarded = loaderLog(message);
++                if (forwarded?.catch) void forwarded.catch(() => {});
++            } catch (error) {}
++        }
+         return waitForDisplayFrame(hostWindow);
+     };
+ 

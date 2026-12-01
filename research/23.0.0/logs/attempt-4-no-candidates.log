@@ -1,0 +1,47 @@
+-- sending src/core.js to <console-ip>:9026 (244218 bytes) --
+-- whitespace compacted; ESM locals shortened; core/API names preserved --
+-- bundled modules: src/core/runtime.mjs, src/version.mjs, src/core/config.mjs, src/core/steps/setup.mjs, src/core/logger.mjs, src/core/steps/campaign.mjs, src/core/steps/alias.mjs, src/core/steps/discovery.mjs, src/core/steps/cleanup.mjs, src/core/helpers/util.mjs, src/core/helpers/scan.mjs, src/core/helpers/wave.mjs, src/core/helpers/cache.mjs, src/core/helpers/discovery.mjs, src/core/helpers/index.mjs, src/core/promotion.mjs, src/core/log-format.mjs, src/core/visuals.mjs, src/core.js --
+[19:43:44.164] Executing payload...
+[19:43:44.185] ==========================
+[19:43:44.185] CivSwitchFS (no RPC) by Nerisma
+[19:43:44.185] Thanks to Slapah, Pepsipu, Kurumuz and Alula
+[19:43:44.185] ==========================
+[19:43:44.191] CivSwitchFS-kaihen payload v6
+[19:43:44.205] Normal logging is on (controller Y enables verbose summaries).
+[19:43:44.223] Using the built-in race timing schedule.
+[19:43:44.239] ======== ATTEMPT 1 ========
+[19:43:44.261] Preparing file-system access and save data...
+[19:43:44.286] Heap baseline: counter5=0x3a7ef0
+[19:43:44.499] File-system access and save data are ready.
+[19:43:44.506] Preparing workers...
+[19:43:44.581] Workers are ready.
+[19:43:44.590] Checking the canary window...
+[19:43:45.687] CANARY FLIPPED
+[19:43:45.694] Preparing candidate storage...
+[19:43:45.728] CANDIDATE STORAGE IS READY
+[19:43:45.735] Heap before memory alias: counter5=0x3a1230; delta-vs-attempt-start=-0x6cc0
+[19:43:45.743] Installing the memory alias...
+[19:43:45.909] Memory alias progress: copy step 1/7 complete after 1 waves.
+[19:43:46.077] Memory alias progress: copy step 2/7 complete after 1 waves.
+[19:43:46.251] Memory alias progress: copy step 3/7 complete after 1 waves.
+[19:43:46.567] Memory alias progress: copy step 4/7 complete after 2 waves.
+[19:43:46.738] Memory alias progress: copy step 5/7 complete after 1 waves.
+[19:43:46.904] Memory alias progress: copy step 6/7 complete after 1 waves.
+[19:43:47.068] Memory alias progress: copy step 7/7 complete after 1 waves.
+[19:43:47.090] MEMORY ALIAS INSTALLED
+[19:43:47.108] Preparing memory search...
+[19:43:47.362] Memory search is ready.
+[19:43:47.368] Capturing a memory snapshot...
+[19:43:47.420] Memory snapshot captured.
+[19:43:47.428] Searching memory for candidates...
+[19:43:47.913] No memory candidates were found.
+[19:43:47.918] Cleaning up...
+[19:43:47.953] Candidate cache readback passed on a fresh storage.
+[19:43:48.015] STATE IS SAFE - continuing.
+[19:43:48.021] Canary detail: state=flip-qualified controls=true positive=1 windows=1 observed=1 windowFlips=1 qualifiedFlips=1 healthFailures=0 gates=none.
+[19:43:48.027] Stopped after 1 attempts; user storage access was not verified.
+[19:43:48.027] Qualified windows: 1/1 (100%).
+[19:43:48.039] STATE IS SAFE TO POWER OFF - Hold Power for 15 seconds, then boot the console again.
+[19:43:48.073] Executed successfully
+
+-- done --

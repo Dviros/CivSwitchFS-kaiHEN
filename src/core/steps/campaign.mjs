@@ -23,8 +23,6 @@ const {
   writeDirtyData
 } = coreRuntime;
 
-export const WINDOW_RATE_THRESHOLD = 0.8;
-
 // ── Canary wave loop (S11) ──────────────────────────────────────────────────
 
 export async function runControlWaveLoop({

@@ -15,4 +15,13 @@
 // and /kaihen/system.json, and changed every binary's size. Earlier
 // payloads do not know those files and would run the release without
 // the libraries hbmenu and OunceShell need.
-export const PAYLOAD_VERSION = 5;
+//
+// v6: kaiHEN 20261201. Same sdcard/ tree, but ro/main and hen/main were
+// rebuilt (game/main, bootstrap.bin, the libraries and the homebrew are
+// byte-identical), system.json only changed its release stamp, and the
+// release added /kaihen/bin/attach/subsdk, the HEN's process-attach
+// module. A v5 payload does not know that file and would boot the 20261201
+// HEN without it, so the release descriptor carries both a v6 entry (with
+// attach) and a v5 entry (without it) — v5 payloads keep working, they
+// just do not manage the new file.
+export const PAYLOAD_VERSION = 6;

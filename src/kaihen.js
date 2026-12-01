@@ -131,9 +131,16 @@ async function sdFileStatus(context) {
 // /kaihen/kaihen-civswitch.json, shipped BY the kaiHEN release, declares
 // which CivSwitchFS-kaihen payload versions it supports:
 //
-//   {"latest_version": "v5",
-//    "support": {"v5": {"/kaihen/bin/hen/main": 213395, ...}},
+//   {"latest_version": "v6",
+//    "support": {"v6": {"/kaihen/bin/hen/main": 224304, ...},
+//                "v5": { ... }},
 //    "skip_version_check": false}
+//
+// A release may list more than one version: 20261201 keeps a "v5" entry
+// so an older payload.js still boots it (the binaries are compatible; the
+// HEN's own attach file is simply ignored by v5 code, and the entry leaves
+// it out because v5 cannot stage or verify a path it does not know).
+// latest_version stays the newest entry.
 //
 // The per-version object is the SD file list for that payload: filename
 // (full SD path) to exact size. When our version has an entry, that list
@@ -691,7 +698,7 @@ export async function run() {
 
         await khLog("=== HEN IS RUNNING ===");
         await khLog("Close Civilization VII normally; hold R while opening " +
-            "a Switch 2 game twice.");
+            "a Switch 1 or Switch 2 game twice.");
         stageDone("complete", {ok: true});
 
         // Update notice (from the release descriptor's "latest_version"):

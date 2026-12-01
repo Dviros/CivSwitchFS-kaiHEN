@@ -7,8 +7,8 @@
 //                         [--force] [--no-libs] [--no-system]
 //                         [--no-hbmenu] [--no-programs]
 //
-// DIR is the unpacked kaiHEN release (default: kaiHEN-20261128.1 next to
-// this repository). Both release shapes are auto-detected: the 20261128.1
+// DIR is the unpacked kaiHEN release (default: kaiHEN-20261201 next to
+// this repository). Both release shapes are auto-detected: the 20261201
 // zip (bootstrap.bin at the root, the SD tree under sdcard/) and the older
 // flat shape (ro/, hen/, game/, programs/ at the root). Our SD-shaped
 // layout (kaihen/bin/...) also works. The main CivSwitchFS payload must
@@ -24,8 +24,8 @@ import {buildPayload, ROOT} from "./bundle.mjs";
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 // ROOT is the repo root; the default ship sits NEXT TO the repo
-// (../kaiHEN-20261128.1), per the README.
-const DEFAULT_SHIP = path.join(ROOT, "..", "kaiHEN-20261128.1");
+// (../kaiHEN-20261201), per the README.
+const DEFAULT_SHIP = path.join(ROOT, "..", "kaiHEN-20261201");
 const TIMEOUT_MS = 900_000;
 
 const sdPath = {
@@ -33,6 +33,7 @@ const sdPath = {
     "ro": "/kaihen/bin/ro/main",
     "hen": "/kaihen/bin/hen/main",
     "game": "/kaihen/bin/game/main",
+    "attach": "/kaihen/bin/attach/subsdk",
     "system": "/kaihen/system.json",
     "lib-ounce": "/kaihen/lib/libounce.so.1",
     "lib-stdcpp": "/kaihen/lib/libstdc++.so.6",
@@ -152,7 +153,8 @@ function send(host, port, code, label) {
 
 // Ship layouts, newest first. Every name lists the places it can sit
 // inside an extracted release; the first one that exists wins.
-// - 20261128.1: bootstrap.bin at the root, the SD tree under sdcard/
+// - 20261201 and 20261128.1: bootstrap.bin at the root, the SD tree under
+//   sdcard/ (20261201 adds sdcard/kaihen/bin/attach/subsdk)
 // - 20261117.1 and older: everything flat at the root
 // - our old SD-shaped releases: already in the target layout
 const LIBRARY_NAMES = {
@@ -174,6 +176,8 @@ const shipFiles = {
     "hen": ["sdcard/kaihen/bin/hen/main", "kaihen/bin/hen/main", "hen/main"],
     "game": ["sdcard/kaihen/bin/game/main", "kaihen/bin/game/main",
         "game/main"],
+    "attach": ["sdcard/kaihen/bin/attach/subsdk",
+        "kaihen/bin/attach/subsdk", "attach/subsdk"],
     "system": ["sdcard/kaihen/system.json", "kaihen/system.json"],
     "hbmenu": ["sdcard/hbmenu.nro", "hbmenu.nro"],
     "programs": ["sdcard/switch/ounceshell/ounceshell.nro",
@@ -182,7 +186,7 @@ const shipFiles = {
         [name, ["sdcard/kaihen/lib/" + file, "kaihen/lib/" + file]]))
 };
 
-const REQUIRED_FILES = ["bootstrap", "ro", "hen", "game"];
+const REQUIRED_FILES = ["bootstrap", "ro", "hen", "game", "attach"];
 
 async function resolveShipFile(ship, name) {
     for (const relative of shipFiles[name]) {
@@ -327,7 +331,7 @@ async function main() {
         process.exitCode = 1;
         return;
     }
-    // manifestFor resolves the release shape (20261128.1 sdcard/, the older
+    // manifestFor resolves the release shape (20261201 sdcard/, the older
     // flat one, or our SD-shaped layout) and throws if a chain-critical file
     // is missing.
     const files = await manifestFor(options);
@@ -385,7 +389,7 @@ async function main() {
             const stagingTotal = missing.reduce((sum, f) => sum + f.size, 0);
             console.log(`-- staging ${missing.map(f => f.name).join(", ")} ` +
                 `(${(stagingTotal / 1048576).toFixed(1)} MiB) --`);
-            // kaiHEN 20261128.1 ships 62 MiB (the shared libraries are most
+            // kaiHEN 20261201 ships 62 MiB (the shared libraries are most
             // of it). Try one sink for the lot; if the game heap rejects it,
             // stage and materialize one file at a time so the peak
             // allocation stays at the largest single file.

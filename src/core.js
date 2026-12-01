@@ -19,10 +19,7 @@ import {
   applyCmifContexts,
   prepareWaveInfrastructure
 } from "./core/steps/setup.mjs";
-import {
-    runControlWaveLoop,
-    WINDOW_RATE_THRESHOLD
-} from "./core/steps/campaign.mjs";
+import {runControlWaveLoop} from "./core/steps/campaign.mjs";
 import {
   preparePostCanaryCandidate,
   installCacheAlias
@@ -171,7 +168,7 @@ export async function run() {
             qualifiedCanaryFlipsTotal += result.qualifiedCanaryFlips || 0;
 
             if (runControl.stopRequested || result.stoppedByUser) {
-                await logSafeRestartStatus(result);
+                await logSafePowerOffStatus(result);
                 return;
             }
 
@@ -179,7 +176,7 @@ export async function run() {
                 if (result.promotionRestored && result.safeToRetry) {
                     await log("Attempt complete.");
                 }
-                await logSafeRestartStatus(result);
+                await logSafePowerOffStatus(result);
                 return;
             }
 
@@ -218,14 +215,10 @@ export async function run() {
                       positiveAttemptsTotal + " (" +
                       (rate * 100).toFixed(0) + "%)."
                     : "No positive waves ran.";
-                const restartHint = rate !== null &&
-                    rate >= WINDOW_RATE_THRESHOLD
-                    ? " Restart the game before another run."
-                    : "";
                 await log("Stopped after " + attempt +
                     " attempts; user storage access was not verified.\n" +
-                    windowSummary + restartHint);
-                await logSafeRestartStatus(result);
+                    windowSummary);
+                await logSafePowerOffStatus(result);
                 return;
             }
 
@@ -264,13 +257,20 @@ export async function run() {
     }
 }
 
-async function logSafeRestartStatus(result) {
+// Canonical safe verdict. Every site prints the same action block, so the
+// instruction is identical wherever it appears (same rule as
+// formatUnsafeState in steps/cleanup.mjs). A clean cache entry survives a
+// game exit only as long as fsp-srv keeps the alias in memory, and fsp-srv
+// outlives the game, so the next run starts from a power-off, not a relaunch.
+const SAFE_POWER_OFF_MESSAGE = "STATE IS SAFE TO POWER OFF - Hold Power " +
+    "for 15 seconds, then boot the console again.";
+
+async function logSafePowerOffStatus(result) {
     if (!result?.safeToRetry) {
         return;
     }
 
-    await log("STATE IS SAFE TO RESTART - Relaunch the game normally; " +
-        "no hard reboot needed.");
+    await log(SAFE_POWER_OFF_MESSAGE);
 }
 
 function formatCanaryFlipSummary(qualifiedFlips, positiveWaves) {
@@ -448,8 +448,7 @@ async function runTrackedAttempt(usePreReservation = false,
         // The cache readback is a separate requirement: a clean entry avoids
         // the dirty-flush hazard, but does not prove a fresh storage handle
         // can no longer observe the alias.
-        await log("STATE IS SAFE TO RESTART - Relaunch the game normally; " +
-            "no hard reboot needed.");
+        await log(SAFE_POWER_OFF_MESSAGE);
     } else if (!(attemptState.retainedEndpointActive &&
             !attemptState.cacheRetirementVerified)) {
         // No dedicated verdict fires for this ending: keep the explicit

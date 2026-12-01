@@ -26,14 +26,14 @@ Beware that fs vuln can be risky to utilize and may corrupt things like your sav
 - Nintendo Switch 2, firmware **23.0.1** (only exFAT fw tested, FAT32 should work too). Do not use on lower firmware!
 - **Civilization VII 1.0.0**, physical cartridge
 - CivSwitch Remote JS Loader already running (follow [CivSwitch instructions](https://github.com/Gezine/CivSwitch))
-- kaiHEN 20261128.1 (later versions may not work)
+- kaiHEN 20261201 (later versions may not work)
 
 ### Requirements
 
 - Node.js **20 or later** and npm
 - A Switch 2 with the CivSwitch Remote JS Loader already running and reachable on the local network when installing persistence or sending a payload
 - A microSD card, formatted fat32 or exfat (can be non-express, press home on micronag)
-- A Switch 2 game, physical or digital, can be a demo. If you're not sure: The bottom right animation on startup should be a switch 2 one.
+- A Switch 1 or 2 game, physical or digital, can be a demo.
 
 ## Usage
 
@@ -49,8 +49,8 @@ npm install
    to delete your save file and reinstall it occasionally. [This esp32 LDN
    approach](https://github.com/SeanHeuc/CivSwitch/tree/main/esp32-ldn-civ7)
    is highly recommended.
-1. Download our kaiHEN 20261128.1 release for SD card use
-   (`kaiHEN-20261128.1-civswitchfs.zip`, e.g. from
+1. Download our kaiHEN 20261201 release for SD card use
+   (`kaiHEN-20261201-civswitchfs.zip`, e.g. from
    [here](https://github.com/s8n/CivSwitchFS-kaiHEN/releases/)), copy the
    contents of its `sdcard/` folder to the root of your microSD card, also
    copy `bootstrap.bin` to `/kaihen/bin/bootstrap.bin` (our chain reads it
@@ -83,6 +83,19 @@ npm install
 Note: To run a different kaiHEN build than the one marked as supported by
 the version of CivSwitchFS-kaiHEN you're running, create an empty
 file `/kaihen/civswitchfs-skipcheck` on the card. You'll need to copy over the new sdcard/ folder contents over, alongside putting `bootstrap.bin` to `/kaihen/bin/bootstrap.bin`. No support will be provided for users running unsupported versions.
+
+Our releases are cut from the upstream build plus two additions: the
+`kaihen-civswitch.json` support descriptor (lets the payload check it is
+running against a release it knows) and `payload.js` (the kaiHEN chain,
+used by the split persistent install), with upstream's root-level
+`bootstrap.bin` also copied to `sdcard/kaihen/bin/bootstrap.bin` because
+our chain reads it from the card.
+
+The descriptor lists both `v6` and `v5`, so a payload.js from the
+20261128.1 release still boots this one. The `v5` entry leaves out
+`/kaihen/bin/attach/subsdk` on purpose: v5 code cannot stage or verify a
+file it does not know, and listing it would make v5 fail its own SD check.
+The HEN finds the file as long as you copied the whole `sdcard/` tree.
 
 ### Launch CivSwitchFS by itself (not for end users)
 
@@ -118,11 +131,11 @@ The payload reads these values from [`src/core/config.mjs`](src/core/config.mjs)
 boot. Once kaiHEN runs, holding R while opening a game starts hbmenu
 instead of the game. kaiHEN normally starts from SmileBASIC (a Switch
 game with a built-in BASIC interpreter); this chain starts it from
-Civilization VII. Targets the **20261128.1** release on firmware 23.0.1.
+Civilization VII. Targets the **20261201** release on firmware 23.0.1.
 
 On top of the usual setup you need:
 
-- the kaiHEN release unpacked on your computer (the 20261128.1 zip as
+- the kaiHEN release unpacked on your computer (the 20261201 zip as
   extracted, `sdcard/` and `bootstrap.bin` included)
 - an SD card in the console: the first run copies hbmenu, the game loader,
   the HEN programs and the shared libraries to it, later runs can pass
@@ -132,14 +145,14 @@ Run the exploit first, wait for the success line, then the launcher:
 
 ```sh
 npm run send -- <console-ip>      # wait for "You just Civ Sevened"
-node tools/kaihen.mjs <console-ip> --dir /path/to/kaiHEN-20261128.1
+node tools/kaihen.mjs <console-ip> --dir /path/to/kaiHEN-20261201
 ```
 
 A successful run ends with:
 
 ```
 KH: === HEN IS RUNNING ===
--- kaiHEN is running. Close Civilization VII normally; hold R while opening a Switch 2 game twice. --
+-- kaiHEN is running. Close Civilization VII normally; hold R while opening a Switch 1 or 2 game twice. --
 ```
 
 Then close Civ 7 normally (don't power off), hold R while opening another
@@ -157,7 +170,7 @@ want to keep it.
 
 | Option | Effect |
 |---|---|
-| `--dir DIR` | kaiHEN release folder (default `../kaiHEN-20261128.1` from the repo root). The 20261128.1 layout (`sdcard/`), the older flat layout and our SD-shaped layout are auto-detected |
+| `--dir DIR` | kaiHEN release folder (default `../kaiHEN-20261201` from the repo root). The 20261201 layout (`sdcard/`), the older flat layout and our SD-shaped layout are auto-detected |
 | `--status-only` | report SD state and exit |
 | `--force` | restage files even when their size already matches |
 | `--no-hbmenu`, `--no-programs` | skip staging those files |
@@ -167,26 +180,15 @@ want to keep it.
 
 ### When it fails
 
-- The promotion (`npm run send`, the race that wins the elevated fs
-  session) loses about 1 attempt in 3: `Canary did not flip` means the
-  attempt didn't take. Restart the game and retry. If it loses three
-  times in a row, power-cycle the console.
-- The layout stage crashes the game without any error output about half
-  the time: the log just stops after `DL5` or `FR0` (layout-stage
-  markers). Restart the game and retry; nothing launched yet, so the
-  boot is still usable.
-- One chain launch per console boot. After a run that reached
-  `launch complete`, power-cycle before trying again; the launcher
+- If it fails or freezes, restart your console (only hard-restart by holding
+  power for 15 seconds, don't close game normally outside of a success) and retry.
+- One kaiHEN launch per console boot. After a run that reached
+  `launch complete`, you cannot update or restart kaiHEN without a restart; the launcher
   refuses a second launch on the same boot.
-- Nothing may touch the loader session copy between its creation and the
-  bootstrap's first request on it. fs closes a session when a request
-  errors before its handler, and everything sent to a closed session
-  fails with kernel `0xF601` (SessionClosed). That is the whole reason
-  the debug diagnostics are opt-in.
 
 ## Troubleshooting
 
-If you're having issues with a reduced success rate, etc, you should reset your save fully and reinstall. This is recommended to do once if you're moving to v2 or onwards (v2 was released 2026-11-18).
+If you're having issues with a reduced success rate, etc, you should reset your save fully and reinstall. This is recommended to do when you're updating, especially if you're moving to v2 or onwards (v2 was released 2026-11-18).
 
 - (make sure your kaiHEN files on SD are up to date)
 - Delete your Civ7 save in Settings -> Data Management

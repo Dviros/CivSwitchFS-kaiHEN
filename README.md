@@ -91,12 +91,6 @@ used by the split persistent install), with upstream's root-level
 `bootstrap.bin` also copied to `sdcard/kaihen/bin/bootstrap.bin` because
 our chain reads it from the card.
 
-The descriptor lists both `v6` and `v5`, so a payload.js from the
-20261128.1 release still boots this one. The `v5` entry leaves out
-`/kaihen/bin/attach/subsdk` on purpose: v5 code cannot stage or verify a
-file it does not know, and listing it would make v5 fail its own SD check.
-The HEN finds the file as long as you copied the whole `sdcard/` tree.
-
 ### Launch CivSwitchFS by itself (not for end users)
 
 If you are not going for persistence, just start the CivSwitch Remote JS Loader

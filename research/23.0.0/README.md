@@ -73,3 +73,6 @@ Kart World did not redirect in an earlier R-held test. The method does not
 establish cold-boot
 persistence or general 23.0.0 compatibility: the saved Civ7 loader survives
 a reboot, while FS acquisition and HEN startup must run again afterward.
+
+See the [saved-trigger follow-up](saved-trigger-follow-up.md) for the later
+three-boot result and the measured candidate-cache readback failure.

@@ -1,0 +1,55 @@
+-- sending src/core.js to <console-ip>:9026 (244272 bytes) --
+-- whitespace compacted; ESM locals shortened; core/API names preserved --
+-- bundled modules: src/core/runtime.mjs, src/version.mjs, src/core/config.mjs, src/core/steps/setup.mjs, src/core/logger.mjs, src/core/steps/campaign.mjs, src/core/steps/alias.mjs, src/core/steps/discovery.mjs, src/core/steps/cleanup.mjs, src/core/helpers/util.mjs, src/core/helpers/scan.mjs, src/core/helpers/wave.mjs, src/core/helpers/cache.mjs, src/core/helpers/discovery.mjs, src/core/helpers/index.mjs, src/core/promotion.mjs, src/core/log-format.mjs, src/core/visuals.mjs, src/core.js --
+[19:53:32.684] Executing payload...
+[19:53:32.705] ==========================
+[19:53:32.705] CivSwitchFS (no RPC) by Nerisma
+[19:53:32.705] Thanks to Slapah, Pepsipu, Kurumuz and Alula
+[19:53:32.705] ==========================
+[19:53:32.711] CivSwitchFS-kaihen payload v6
+[19:53:32.727] Normal logging is on (controller Y enables verbose summaries).
+[19:53:32.743] Using the built-in race timing schedule.
+[19:53:32.761] ======== ATTEMPT 1 ========
+[19:53:32.778] Retrying with the reservation group opened before candidate storage.
+[19:53:32.797] Preparing file-system access and save data...
+[19:53:32.821] Heap baseline: counter5=0x3af490
+[19:53:33.038] File-system access and save data are ready.
+[19:53:33.044] Preparing workers...
+[19:53:33.104] Workers are ready.
+[19:53:33.110] Checking the canary window...
+[19:53:34.365] CANARY FLIPPED
+[19:53:34.379] Preparing candidate storage...
+[19:53:34.431] CANDIDATE STORAGE IS READY
+[19:53:34.437] Heap before memory alias: counter5=0x3a5620; delta-vs-attempt-start=-0x9e70
+[19:53:34.443] Installing the memory alias...
+[19:53:34.599] Memory alias progress: copy step 1/7 complete after 1 waves.
+[19:53:34.763] Memory alias progress: copy step 2/7 complete after 1 waves.
+[19:53:35.084] Memory alias progress: copy step 3/7 complete after 2 waves.
+[19:53:35.242] Memory alias progress: copy step 4/7 complete after 1 waves.
+[19:53:35.410] Memory alias progress: copy step 5/7 complete after 1 waves.
+[19:53:35.576] Memory alias progress: copy step 6/7 complete after 1 waves.
+[19:53:35.742] Memory alias progress: copy step 7/7 complete after 1 waves.
+[19:53:35.760] MEMORY ALIAS INSTALLED
+[19:53:35.778] Preparing memory search...
+[19:53:36.038] Memory search is ready.
+[19:53:36.044] Capturing a memory snapshot...
+[19:53:36.089] Memory snapshot captured.
+[19:53:36.095] Searching memory for candidates...
+[19:53:36.492] Memory candidates found.
+[19:53:36.497] Verifying the memory address...
+[19:53:37.438] Address read passed for metadata candidate 1/5; scanning metadata.
+[19:53:37.498] Metadata candidate 1/5: 1 anchor(s) from 8 link checks.
+[19:53:37.692] Metadata page passed; checking FSP root identity.
+[19:53:38.334] FSP root identity scan is halfway complete.
+[19:53:39.027] MEMORY ADDRESS VERIFIED
+[19:53:39.033] Checking access to user storage...
+[19:53:39.286] USER STORAGE ACCESS VERIFIED
+[19:53:39.292] Cleaning up...
+[19:53:39.334] Temporary handles closed.
+[19:53:39.334] fspSrv and candidate storage remain open.
+[19:53:39.342] You just Civ Sevened your machine, congrats
+[19:53:39.348] Cleanup verified: the god fsp-srv handle and its storage remain.
+[19:53:39.360] Canary detail: state=flip-qualified controls=true positive=2 windows=1 observed=2 windowFlips=1 qualifiedFlips=1 healthFailures=0 gates=pre-release=1.
+[19:53:39.394] Executed successfully
+
+-- done --

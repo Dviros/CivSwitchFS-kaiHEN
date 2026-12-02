@@ -1,0 +1,36 @@
+-- sending src/core.js to <console-ip>:9026 (244273 bytes) --
+-- whitespace compacted; ESM locals shortened; core/API names preserved --
+-- bundled modules: src/core/runtime.mjs, src/version.mjs, src/core/config.mjs, src/core/steps/setup.mjs, src/core/logger.mjs, src/core/steps/campaign.mjs, src/core/steps/alias.mjs, src/core/steps/discovery.mjs, src/core/steps/cleanup.mjs, src/core/helpers/util.mjs, src/core/helpers/scan.mjs, src/core/helpers/wave.mjs, src/core/helpers/cache.mjs, src/core/helpers/discovery.mjs, src/core/helpers/index.mjs, src/core/promotion.mjs, src/core/log-format.mjs, src/core/visuals.mjs, src/core.js --
+[19:49:30.809] Executing payload...
+[19:49:30.831] ==========================
+[19:49:30.831] CivSwitchFS (no RPC) by Nerisma
+[19:49:30.831] Thanks to Slapah, Pepsipu, Kurumuz and Alula
+[19:49:30.831] ==========================
+[19:49:30.837] CivSwitchFS-kaihen payload v6
+[19:49:30.843] Normal logging is on (controller Y enables verbose summaries).
+[19:49:30.859] Using the built-in race timing schedule.
+[19:49:30.875] ======== ATTEMPT 1 ========
+[19:49:30.897] Preparing file-system access and save data...
+[19:49:30.921] Heap baseline: counter5=0x3af490
+[19:49:31.135] File-system access and save data are ready.
+[19:49:31.141] Preparing workers...
+[19:49:31.201] Workers are ready.
+[19:49:31.207] Checking the canary window...
+[19:49:32.316] CANARY FLIPPED
+[19:49:32.330] Preparing candidate storage...
+[19:49:32.366] CANDIDATE STORAGE IS READY
+[19:49:32.375] Heap before memory alias: counter5=0x3a87d0; delta-vs-attempt-start=-0x6cc0
+[19:49:32.381] Installing the memory alias...
+[19:49:33.147] Memory alias progress: copy step 1/7 is still searching after 5/10 waves.
+[19:49:33.908] Memory alias could not be installed.
+[19:49:33.926] Memory alias failure detail: step=1 waves=10 reason=window-not-qualified window=2 cache=0 path=8 · gate rejects: pre-release=2 · margin=831..2333µs.
+[19:49:33.944] Cleaning up...
+[19:49:33.990] Candidate cache readback passed on a fresh storage.
+[19:49:34.044] STATE IS SAFE - continuing.
+[19:49:34.051] Canary detail: state=flip-qualified controls=true positive=1 windows=1 observed=1 windowFlips=1 qualifiedFlips=1 healthFailures=0 gates=none.
+[19:49:34.060] Stopped after 1 attempts; user storage access was not verified.
+[19:49:34.060] Qualified windows: 1/1 (100%).
+[19:49:34.076] STATE IS SAFE TO POWER OFF - Hold Power for 15 seconds, then boot the console again.
+[19:49:34.113] Executed successfully
+
+-- done --
